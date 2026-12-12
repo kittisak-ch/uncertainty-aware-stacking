@@ -1,0 +1,52 @@
+{
+  "title": "Code and results for \"Uncertainty-Derived Meta-Features in Stacked Heart Disease Risk Prediction\"",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "version": "1.0.0",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Tuion, Tassaneeporn",
+      "affiliation": "College of Digital Science, Prince of Songkla University, Songkhla, Thailand",
+      "orcid": "0009-0003-5302-4807"
+    },
+    {
+      "name": "Samart, Klairung",
+      "affiliation": "College of Digital Science, Prince of Songkla University, Songkhla, Thailand",
+      "orcid": "0000-0002-5291-175X"
+    },
+    {
+      "name": "Chumpong, Kittisak",
+      "affiliation": "College of Digital Science, Prince of Songkla University, Songkhla, Thailand",
+      "orcid": "0000-0002-9186-6891"
+    }
+  ],
+  "description": "<p>Nested cross-validation code, computed results and cached out-of-fold predictions for a negative-control study of uncertainty-derived meta-features in stacked heart-disease risk prediction.</p><p>The study asks whether the calibration gain reported for uncertainty-aware stacking comes from the uncertainty, or simply from adding a curved function of the predicted probability to a meta-learner that is linear in its inputs. It answers with a negative control: a feature carrying no uncertainty information at all, constructed to span the same curvature.</p><p>Both the earlier inner-loop protocol and the corrected one are implemented and selectable from the command line, so the calibration cost of applying SMOTE-ENN before the inner cross-validation split can be read off directly. The archive also contains reference pipelines with no resampling and with class weights, a gradient-boosted meta-learner, evaluation on a held-out block at the survey's natural prevalence, constant-predictor and resampled-ECE null baselines, and infinitesimal-jackknife (Wager, Hastie and Efron) and bootstrap-ensemble estimates of epistemic uncertainty.</p><p><strong>Contents.</strong> <code>code/</code> the pipeline, the legacy scripts, the hyperparameter-search notebooks and the figure scripts; <code>results/</code> every computed table as produced, with the run records; <code>data/</code> the provenance of the input and the format of the out-of-fold archives. The four <code>.npz</code> archives of cached out-of-fold predictions are deposited beside this record. They are plain float32 arrays plus a JSON manifest - no pickles, nothing executable, no dependence on a scikit-learn version.</p><p><strong>Input data.</strong> Not redistributed here. It derives from the Personal Key Indicators of Heart Disease dataset (CDC BRFSS 2020, redistributed on Kaggle under CC0). <code>data/README.md</code> gives the SHA-256 of each file the runs read.</p><p>Code is MIT licensed. The computed results and out-of-fold predictions are CC BY 4.0.</p>",
+  "keywords": [
+    "stacked generalization",
+    "probability calibration",
+    "uncertainty quantification",
+    "negative control",
+    "data leakage",
+    "nested cross-validation",
+    "class imbalance",
+    "heart disease prediction",
+    "BRFSS"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://www.kaggle.com/datasets/kamilpytlak/personal-key-indicators-of-heart-disease",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://www.cdc.gov/brfss/annual_data/annual_data.htm",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Add the article DOI as a related identifier with relation 'isSupplementTo' once it is assigned."
+}

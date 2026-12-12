@@ -1,0 +1,52 @@
+==============================================================================
+  A proper epistemic estimator, and what it is worth
+==============================================================================
+
+  configuration RF+LR+ET   bootstrap B = 20   3 repeat(s) of 5-fold
+
+  RF   infinitesimal jackknife (Wager, Hastie and Efron)
+  ET   bootstrap ensemble; the jackknife is undefined because the
+       tuned ET uses bootstrap=False
+  LR   bootstrap ensemble
+
+Change in Brier score against the conventional probability-only
+stack.  Negative is better.
+
+  arm                     mean         sd      NB p                    95% CI
+  UA-Dispersion      -0.000171   0.000015    0.0020   [-0.000268, -0.000074]
+  UA-Boot            -0.000159   0.000014    0.0002   [-0.000226, -0.000091]
+  Basis-Var          -0.000153   0.000002    0.0305   [-0.000290, -0.000017]
+  UA-Entropy         -0.000123   0.000004    0.0382   [-0.000239, -0.000008]
+  UA-Proper          -0.000077   0.000018    0.0042   [-0.000126, -0.000029]
+  UA-IJ              -0.000000   0.000002    0.9958   [-0.000013, +0.000013]
+
+How much of each dispersion feature is curvature already?
+R2 of the feature regressed on p(1-p), pooled over all
+out-of-fold rows.  The manuscript reports 0.67-0.78 for the
+across-tree variance; a proper estimator should sit lower.
+
+  learner feature    r_V_B  r2_V_on_B  r2_V_on_quadratic  ratio_v_over_B      n
+       ET       V 0.815420   0.664910           0.667837        0.146003 940608
+       ET      bt 0.796047   0.633691           0.635666        0.003567 940608
+       LR      bt 0.660774   0.436622           0.437534        0.000448 940608
+       RF       V 0.884823   0.782913           0.789928        0.219490 940608
+       RF      bt 0.809792   0.655763           0.661653        0.003594 940608
+       RF      ij 0.225864   0.051015           0.051121        0.504882 940608
+
+The question this run answers: does a proper epistemic estimator
+beat Basis-Var, a feature with no uncertainty content at all?
+
+                    brier  ece_equal_mass  cal_slope       auc
+  arm                                                         
+  Basis-Var      0.154879        0.031856   0.990662  0.832831
+  Conventional   0.155033        0.038490   0.993802  0.834139
+  UA-Boot        0.154874        0.038188   0.993700  0.834108
+  UA-Dispersion  0.154862        0.037187   0.992707  0.833841
+  UA-Entropy     0.154909        0.032190   0.990838  0.832722
+  UA-IJ          0.155033        0.038556   0.994317  0.834136
+  UA-Proper      0.154955        0.038772   0.993501  0.834195
+
+Compare Conventional and Basis-Var here against output/main: they
+are the same quantities, so a large gap means the two runs are not
+directly comparable and this analysis must be read on its own.
+

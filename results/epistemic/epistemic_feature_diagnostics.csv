@@ -1,0 +1,7 @@
+r_V_B,r2_V_on_B,r2_V_on_quadratic,v_mean,v_max,ratio_v_over_B,learner,feature,what,n
+0.815420,0.664910,0.667837,0.022125,0.213225,0.146003,ET,V,variance of the per-tree probability (tree learners only),940608
+0.796047,0.633691,0.635666,0.000636,0.019124,0.003567,ET,bt,variance over B bootstrap refits of the learner,940608
+0.660774,0.436622,0.437534,0.000139,0.006381,0.000448,LR,bt,variance over B bootstrap refits of the learner,940608
+0.884823,0.782913,0.789928,0.032211,0.225773,0.219490,RF,V,variance of the per-tree probability (tree learners only),940608
+0.809792,0.655763,0.661653,0.000636,0.010115,0.003594,RF,bt,variance over B bootstrap refits of the learner,940608
+0.225864,0.051015,0.051121,0.050579,1.531120,0.504882,RF,ij,"infinitesimal jackknife variance, Wager-Hastie-Efron (RF only)",940608

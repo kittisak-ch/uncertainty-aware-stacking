@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: If you use this software or the archived results, please cite both this record and the paper.
+title: >-
+  Code and results for "Uncertainty-Derived Meta-Features in Stacked Heart
+  Disease Risk Prediction"
+type: software
+version: 1.0.0
+date-released: "2026-12-12"
+authors:
+  - family-names: Tuion
+    given-names: Tassaneeporn
+    orcid: https://orcid.org/0009-0003-5302-4807
+    affiliation: College of Digital Science, Prince of Songkla University, Songkhla, Thailand
+  - family-names: Samart
+    given-names: Klairung
+    orcid: https://orcid.org/0000-0002-5291-175X
+    affiliation: College of Digital Science, Prince of Songkla University, Songkhla, Thailand
+  - family-names: Chumpong
+    given-names: Kittisak
+    orcid: https://orcid.org/0000-0002-9186-6891
+    affiliation: College of Digital Science, Prince of Songkla University, Songkhla, Thailand
+license: MIT
+repository-code: https://github.com/kittisak-ch/uncertainty-aware-stacking
+# FILL IN once Zenodo has minted the DOI -- use the CONCEPT DOI, the one that
+# always resolves to the newest version, not the version DOI of v1.0.0.
+# doi: 10.5281/zenodo.FILL-ME
+abstract: >-
+  Nested cross-validation code, computed results and cached out-of-fold
+  predictions for a negative-control study of uncertainty-derived
+  meta-features in stacked heart-disease risk prediction. Both the earlier
+  inner-loop protocol and the corrected one are implemented and
+  selectable, so the calibration cost of inner-loop resampling leakage can be
+  read off directly. Also includes reference pipelines without resampling and
+  with class weights, a gradient-boosted meta-learner, evaluation at the
+  survey's natural prevalence, null baselines for the calibration measures,
+  and infinitesimal-jackknife and bootstrap-ensemble estimates of epistemic
+  uncertainty.
+keywords:
+  - stacked generalization
+  - probability calibration
+  - uncertainty quantification
+  - negative control
+  - data leakage
+  - nested cross-validation
+  - class imbalance
+  - heart disease prediction

@@ -1,0 +1,92 @@
+==============================================================================
+  clean-none   1 repeat(s) of 5-fold cross-validation
+==============================================================================
+
+Change in Brier score against conventional stacking.
+Negative is better.  "submitted" is the value reported by the
+earlier analysis; "moved_by" is how far this run moved it.
+
+  arm                     mean         sd   submitted    moved by
+  Basis-Logit        -0.001194   0.000000   -0.006824   +0.005630
+  UA-Full            -0.000837   0.000000                        
+  UA                 -0.000813   0.000000                        
+  UA-Entropy         -0.000812   0.000000   -0.000768   -0.000044
+  Basis-Var          -0.000730   0.000000   -0.000789   +0.000059
+  UA-VarBoth         -0.000463   0.000000                        
+  Basis-Absdev       -0.000403   0.000000   -0.000656   +0.000253
+  UA-Dispersion      -0.000016   0.000000   +0.000024   -0.000040
+
+  Only one repeat was run, so there is no spread to compare the
+  effects against.  Run at least three repeats before reading
+  an effect of this size as real.
+
+Calibration.  A slope below 1 means the probabilities are more spread
+out than the outcomes warrant; an intercept away from 0 is a level shift.
+
+  arm              correction           Brier      ECE  ECE(eq)   slope  intercept
+  Basis-Absdev     isotonic          0.151728   0.0022   0.0057   0.987     -0.004
+  Basis-Absdev     platt             0.152350   0.0232   0.0228   0.997     -0.001
+  Basis-Absdev     prior-corrected   0.152349   0.0232   0.0228   0.998     -0.000
+  Basis-Absdev     raw               0.152349   0.0232   0.0228   0.998     -0.000
+  Basis-Logit      isotonic          0.151669   0.0024   0.0044   0.981     -0.007
+  Basis-Logit      platt             0.151558   0.0045   0.0052   0.993     -0.002
+  Basis-Logit      prior-corrected   0.151558   0.0045   0.0052   0.993     -0.002
+  Basis-Logit      raw               0.151558   0.0045   0.0052   0.993     -0.002
+  Basis-Var        isotonic          0.151806   0.0024   0.0054   0.987     -0.003
+  Basis-Var        platt             0.152023   0.0141   0.0155   0.997     +0.001
+  Basis-Var        prior-corrected   0.152022   0.0141   0.0154   0.997     +0.001
+  Basis-Var        raw               0.152022   0.0141   0.0154   0.997     +0.001
+  Conventional     isotonic          0.151896   0.0025   0.0049   0.983     -0.006
+  Conventional     platt             0.152751   0.0293   0.0288   0.996     -0.003
+  Conventional     prior-corrected   0.152752   0.0294   0.0288   0.996     -0.003
+  Conventional     raw               0.152752   0.0294   0.0288   0.996     -0.003
+  UA               isotonic          0.151820   0.0024   0.0052   0.985     -0.007
+  UA               platt             0.151939   0.0124   0.0129   0.996     -0.004
+  UA               prior-corrected   0.151938   0.0124   0.0129   0.996     -0.003
+  UA               raw               0.151938   0.0124   0.0129   0.996     -0.003
+  UA-Dispersion    isotonic          0.151909   0.0023   0.0052   0.984     -0.004
+  UA-Dispersion    platt             0.152733   0.0282   0.0281   0.997     -0.000
+  UA-Dispersion    prior-corrected   0.152736   0.0282   0.0281   0.997     -0.000
+  UA-Dispersion    raw               0.152736   0.0282   0.0281   0.997     -0.000
+  UA-Entropy       isotonic          0.151815   0.0023   0.0056   0.987     -0.003
+  UA-Entropy       platt             0.151940   0.0122   0.0132   0.996     +0.001
+  UA-Entropy       prior-corrected   0.151939   0.0122   0.0132   0.997     +0.001
+  UA-Entropy       raw               0.151939   0.0122   0.0132   0.997     +0.001
+  UA-Full          isotonic          0.151822   0.0022   0.0055   0.986     -0.008
+  UA-Full          platt             0.151914   0.0123   0.0127   0.996     -0.004
+  UA-Full          prior-corrected   0.151914   0.0123   0.0127   0.995     -0.004
+  UA-Full          raw               0.151914   0.0123   0.0127   0.995     -0.004
+  UA-VarBoth       isotonic          0.151871   0.0023   0.0042   0.982     -0.008
+  UA-VarBoth       platt             0.152288   0.0207   0.0203   0.997     -0.003
+  UA-VarBoth       prior-corrected   0.152289   0.0207   0.0204   0.997     -0.003
+  UA-VarBoth       raw               0.152289   0.0207   0.0204   0.997     -0.003
+
+Equivalence of each control to the entropy arm, TOST at a margin of
+0.000192 Brier fixed before the analysis.
+
+  Basis-Absdev     equivalent in 0 of 7 configurations (mean difference -0.000409)
+  Basis-Logit      equivalent in 0 of 7 configurations (mean difference +0.000382)
+  Basis-Var        equivalent in 7 of 7 configurations (mean difference -0.000083)
+  UA-Dispersion    equivalent in 0 of 7 configurations (mean difference -0.000797)
+
+Corrected resampled t-test over folds (Nadeau and Bengio), which
+accounts for the overlap between training sets in repeated CV.
+
+  Basis-Absdev     mean -0.000403  95% CI [-0.000593, -0.000213]  p = 0.0001
+  Basis-Logit      mean -0.001194  95% CI [-0.001620, -0.000768]  p = 0.0000
+  Basis-Var        mean -0.000730  95% CI [-0.000992, -0.000468]  p = 0.0000
+  UA               mean -0.000813  95% CI [-0.001093, -0.000534]  p = 0.0000
+  UA-Dispersion    mean -0.000016  95% CI [-0.000090, +0.000059]  p = 0.6748
+  UA-Entropy       mean -0.000812  95% CI [-0.001097, -0.000527]  p = 0.0000
+  UA-Full          mean -0.000837  95% CI [-0.001121, -0.000554]  p = 0.0000
+  UA-VarBoth       mean -0.000463  95% CI [-0.000742, -0.000183]  p = 0.0019
+
+What the meta-features contain.
+
+  entropy of ET  : R2 on p(1-p) = 0.99479, on (1, p, p^2) = 0.99481
+  entropy of LR  : R2 on p(1-p) = 0.99443, on (1, p, p^2) = 0.99446
+  entropy of RF  : R2 on p(1-p) = 0.99543, on (1, p, p^2) = 0.99543
+  entropy of SVM : R2 on p(1-p) = 0.99506, on (1, p, p^2) = 0.99508
+  across-tree variance of ET   against p(1-p): r = +0.5712, R2 = 0.32631
+  across-tree variance of RF   against p(1-p): r = +0.7053, R2 = 0.49742
+
