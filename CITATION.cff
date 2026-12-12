@@ -2,7 +2,8 @@ cff-version: 1.2.0
 message: If you use this software or the archived results, please cite both this record and the paper.
 title: >-
   Code and results for "Uncertainty-Derived Meta-Features in Stacked Heart
-  Disease Risk Prediction"
+  Disease Risk Prediction: A Negative Control, and the Calibration Cost of
+  Inner-Loop Leakage"
 type: software
 version: 1.0.0
 date-released: "2026-12-12"
