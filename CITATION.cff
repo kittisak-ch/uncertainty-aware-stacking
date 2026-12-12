@@ -21,9 +21,9 @@ authors:
     affiliation: College of Digital Science, Prince of Songkla University, Songkhla, Thailand
 license: MIT
 repository-code: https://github.com/kittisak-ch/uncertainty-aware-stacking
-# FILL IN once Zenodo has minted the DOI -- use the CONCEPT DOI, the one that
-# always resolves to the newest version, not the version DOI of v1.0.0.
-# doi: 10.5281/zenodo.FILL-ME
+# The concept DOI: it always resolves to the newest version of the archive.
+# The version DOI of v1.0.0 alone is 10.5281/zenodo.25115759.
+doi: 10.5281/zenodo.25115758
 abstract: >-
   Nested cross-validation code, computed results and cached out-of-fold
   predictions for a negative-control study of uncertainty-derived
